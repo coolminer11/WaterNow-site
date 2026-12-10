@@ -1,0 +1,13 @@
+© 2026 WaterNow. All rights reserved.
+
+This repository holds the public site of the WaterNow app and the app's installer. Their code, design, texts, images,
+name and logo belong to WaterNow. Being able to read them here gives no license to copy, modify, reuse or redistribute
+them: see the terms of use (terms/), in particular sections 9 to 12.
+
+Not ours, and under their own licenses: MapLibre GL JS (assets/vendor/maplibre-gl-5.24.0/, BSD-3-Clause, its
+LICENSE.txt), the QR code generator (assets/vendor/qrcodegen/, MIT, notice in the file), and the map data shown by the
+pages (© OpenStreetMap contributors, ODbL) with the open data listed in the app (Profile › Data sources).
+
+© 2026 WaterNow. Tous droits réservés. Pouvoir lire ce code ici ne donne aucune licence pour le copier, le modifier,
+le réutiliser ou le redistribuer : voir les conditions d'utilisation (terms/), notamment les sections 9 à 12. Les
+composants et données de tiers nommés ci-dessus restent sous leur propre licence.

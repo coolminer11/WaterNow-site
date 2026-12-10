@@ -1,0 +1,17 @@
+# The console's response headers for its future private Cloudflare Pages project (docs/work/blindage-2026-12-04.md).
+# GitHub Pages ignores this file (it serves it as a plain file: nothing secret in it). The CSP is index.html's <meta>
+# one plus frame-ancestors, which a <meta> can't carry; site/assets/console.test.js keeps the two equal.
+/*
+  Strict-Transport-Security: max-age=63072000; includeSubDomains; preload
+  Content-Security-Policy: default-src 'none'; script-src 'self'; style-src 'self'; font-src 'self'; img-src 'self' data: blob:; connect-src 'self' https://pkqsvlbiznrqxfckaxll.supabase.co https://tiles.openfreemap.org https://overpass.openstreetmap.fr https://overpass.kumi.systems https://overpass.private.coffee https://rdap.org https://rdap.arin.net https://rdap.db.ripe.net https://rdap.apnic.net https://rdap.lacnic.net https://rdap.afrinic.net; worker-src blob:; base-uri 'none'; form-action 'none'; frame-ancestors 'none'
+  X-Frame-Options: DENY
+  X-Content-Type-Options: nosniff
+  Referrer-Policy: no-referrer
+  Permissions-Policy: accelerometer=(), autoplay=(), bluetooth=(), camera=(), display-capture=(), encrypted-media=(), geolocation=(), gyroscope=(), hid=(), magnetometer=(), microphone=(), midi=(), payment=(), screen-wake-lock=(), serial=(), usb=(), xr-spatial-tracking=()
+  Cross-Origin-Opener-Policy: same-origin
+  Cross-Origin-Resource-Policy: same-origin
+  X-Robots-Tag: noindex, nofollow, noarchive
+/
+  Cache-Control: no-store
+/index.html
+  Cache-Control: no-store
