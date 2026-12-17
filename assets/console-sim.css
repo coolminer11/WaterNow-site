@@ -1,0 +1,162 @@
+/* WaterNow Statistics, private console: the fountain simulator and the coverage panels (simulator.js, coverage.js).
+   Built on console.css's tokens and surfaces; light and dark follow the system; every motion stops under
+   prefers-reduced-motion. Phones: the simulator stacks under the map, nothing wider than the screen. */
+.head-actions { display: flex; gap: 8px; flex-wrap: wrap; justify-content: flex-end; }
+.head-actions button[aria-pressed="true"] { background: var(--fg); border-color: var(--fg); color: var(--bg); }
+
+/* The panel */
+.simpanel { padding: 16px; }
+/* The title first, what it is under it (simulator.js writes that line above): the app's title and subtitle. */
+.simpanel .card-head > div { display: flex; flex-direction: column; }
+.simpanel .card-head h2 { order: -1; font-size: 20px; line-height: 26px; letter-spacing: -.015em; }
+.sim-x { font-size: 22px; line-height: 1; min-width: 36px; padding: 0; border-color: transparent; }
+.sim-lead { margin-top: 6px; }
+.sim-status { margin-top: 6px; min-height: 1.4em; }
+.sim-demo { display: inline-block; margin-top: 6px; }
+.sim-acts { display: flex; gap: 8px; margin-top: 14px; flex-wrap: wrap; }
+.sim-acts .primary { width: auto; flex: 1 1 200px; margin: 0; min-height: 44px; }
+.sim-acts .ghost { flex: 0 1 auto; }
+.sim-acts button:disabled { opacity: .55; cursor: default; box-shadow: none; transform: none; }
+.sim-toggles { display: flex; flex-wrap: wrap; gap: 6px 16px; margin-top: 12px; }
+.sim-toggle { display: inline-flex; align-items: center; gap: 8px; cursor: pointer; min-height: 36px; }
+.sim-toggle input { width: 18px; height: 18px; accent-color: var(--accent); margin: 0; }
+.sim-weights { display: flex; gap: 10px; width: 100%; flex-wrap: wrap; }
+.sim-num { display: grid; gap: 4px; font-size: 12px; line-height: 16px; color: var(--muted); font-weight: 500; flex: 1 1 110px; min-width: 0; }
+.sim-num .input { min-height: 44px; padding: 9px 12px; font-size: 14px; line-height: 20px; color: var(--fg); font-weight: 500; font-variant-numeric: tabular-nums; }
+
+/* The headline figure: a muted tile, the label first, the number in the app's display size (CommunityCharts' 44). */
+.sim-hero { margin-top: 16px; padding: 16px; border-radius: var(--radius); position: relative; overflow: hidden; background: var(--soft); }
+.sim-hero .l { font-size: 12px; line-height: 16px; font-weight: 500; color: var(--muted); }
+.sim-hero .v { font-size: clamp(34px, 3.4vw, 44px); font-weight: 700; letter-spacing: -.02em; line-height: 1.1; margin-top: 4px;
+               font-variant-numeric: tabular-nums; color: var(--fg); }
+.sim-hero .s { font-size: 12px; line-height: 16px; color: var(--muted); margin-top: 2px; }
+.sim-facts { margin: 12px 0 4px; }
+.sim-facts .fact b { font-size: 16px; line-height: 22px; }
+.sim-range { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+.sim-range b { font-size: 24px; font-weight: 700; letter-spacing: -.02em; font-variant-numeric: tabular-nums; }
+.sim-yearhead { align-items: center; margin-top: 6px; }
+.sim-yearhead .section-t { margin: 12px 0 8px; }
+.sim-select select { appearance: none; -webkit-appearance: none; min-height: 36px; padding: 6px 36px 6px 12px; border-radius: var(--r-sm); border: 1px solid var(--outline);
+  background: var(--bg) var(--i-expand) no-repeat right 8px center / 20px; font-size: 14px; max-width: 46vw; }
+.sim-year { list-style: none; margin: 0; padding: 0; display: grid; gap: 6px; }
+.sim-year li { padding-left: 16px; position: relative; overflow-wrap: anywhere; }
+.sim-year li:empty { display: none; }
+.sim-year li::before { content: ""; position: absolute; left: 2px; top: 7px; width: 6px; height: 6px; border-radius: 50%; background: var(--accent); }
+.sim-cost { display: flex; gap: 8px; flex-wrap: wrap; }
+.sim-costout { margin-top: 8px; color: var(--muted); }
+.sim-sugg { margin-top: 16px; }
+.sim-sugg:empty { display: none; }
+.sim-sugg .rk { color: var(--warn-text); background: color-mix(in srgb, var(--warn) 16%, transparent); }
+.sim-sugg .sim-sugg-h { display: block; background: none; padding: 0 2px; cursor: default; font-size: 12px; line-height: 16px; color: var(--muted); }
+.sim-sugg .sim-sugg-h:hover { transform: none; box-shadow: none; background: none; }
+.sim-method { margin-top: 16px; border-top: 1px solid var(--line); padding-top: 10px; font-size: 12px; line-height: 16px; color: var(--muted); }
+.sim-method summary { cursor: pointer; font-size: 14px; line-height: 20px; font-weight: 600; color: var(--fg); min-height: 40px; }
+.sim-method ul { margin: 6px 0 0; padding-left: 18px; display: grid; gap: 6px; }
+
+/* Pins: the marker element is MapLibre's to move; the badge inside it is ours to animate. */
+.sim-pin { cursor: pointer; }
+/* The badge: a drop (the rotated ::before) with its point at the bottom, the letter upright on top of it. */
+.sim-pin > span {
+  position: relative; isolation: isolate; display: grid; place-items: center; width: 34px; height: 34px; margin-bottom: 7px;
+  font-weight: 700; font-size: 14px; color: #fff; font-variant-numeric: tabular-nums; transition: transform var(--fast) var(--ease);
+}
+.sim-pin > span::before {
+  content: ""; position: absolute; inset: 0; z-index: -1; border-radius: 50% 50% 50% 4px; transform: rotate(-45deg);
+  background: var(--pin, var(--accent)); box-shadow: 0 1px 3px 2px rgba(0, 0, 0, .27), 0 0 0 2px #fff; transition: box-shadow var(--fast) var(--ease);
+}
+/* The app's pins (MapMarkers.kt): flat discs in a light ring; a candidate in the accent, a kept site in onSurface, a
+   suggestion in the paid points' gold. */
+.sim-pin.cand > span { --pin: #0066cc; font-size: 19px; }
+.sim-pin.kept > span { --pin: #09090b; }
+.sim-pin.sugg > span { --pin: #a87b00; width: 28px; height: 28px; margin-bottom: 6px; font-size: 12px; }
+.sim-pin.cand { cursor: grab; }
+.sim-pin.dragging { cursor: grabbing; }
+.sim-pin.dragging > span { transform: translateY(-6px) scale(1.12); }
+.sim-pin.dragging > span::before { box-shadow: 0 12px 22px -8px rgba(0, 0, 0, .55), 0 0 0 2px #fff; }
+/* A new pin drops in with WnMotion.bouncy()'s little overshoot. */
+.sim-pin.drop > span { animation: pindrop .45s cubic-bezier(.34, 1.56, .64, 1) both; }
+@keyframes pindrop { from { opacity: 0; transform: translateY(-26px) scale(.7); } to { opacity: 1; transform: none; } }
+.sim-cursor { cursor: crosshair; }
+@media (prefers-color-scheme: dark) {
+  .sim-pin.cand > span { --pin: #3395ff; color: #09090b; }
+  .sim-pin.kept > span { --pin: #fafafa; color: #09090b; }
+  .sim-pin.sugg > span { --pin: #f2c94c; color: #09090b; }
+  .sim-pin > span::before { box-shadow: 0 1px 3px 2px rgba(0, 0, 0, .6), 0 0 0 2px #09090b; }
+}
+
+/* Scenarios A to D */
+#simCompare .card-head { margin-bottom: 10px; }
+.sim-table { overflow-x: auto; overscroll-behavior-x: contain; -webkit-overflow-scrolling: touch; }
+.sim-table table.rank { min-width: 520px; }
+.sim-table td.name { font-weight: 600; width: auto; min-width: 180px; }
+.sim-table th.n, .sim-table td.n { min-width: 96px; white-space: nowrap; }
+.sim-table .together { background: color-mix(in srgb, var(--accent) 7%, transparent); }
+.sim-colhead { display: flex; align-items: center; justify-content: flex-end; gap: 6px; }
+.sim-colhead .small-btn { min-height: 28px; padding: 2px 8px; }
+.sim-letter { display: inline-grid; place-items: center; width: 24px; height: 24px; border-radius: var(--r-sm); background: var(--fg); color: var(--card); font-weight: 600; }
+.sim-combine { display: flex; align-items: center; justify-content: flex-end; gap: 6px; font-weight: 500; margin-top: 4px; cursor: pointer; }
+.sim-combine input { accent-color: var(--accent); }
+
+/* Coverage and quality */
+.metrics { display: grid; gap: 12px; }
+.mhead { display: flex; justify-content: space-between; align-items: flex-start; gap: 12px; flex-wrap: wrap; padding: 0 2px; }
+.mhead h2 { font-size: 20px; line-height: 26px; letter-spacing: -.015em; }
+.mgrid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; align-items: start; }
+.mcard { display: flex; flex-direction: column; gap: 8px; animation: rise var(--slow) var(--ease-in) both; }
+.mcard h3 { font-size: 16px; line-height: 22px; font-weight: 600; }
+.mbody { min-width: 0; }
+.mmethod { margin-top: auto; padding-top: 10px; border-top: 1px dashed var(--line); }
+.note.warn { color: var(--warn); }
+.mhero { display: grid; grid-template-columns: 1.3fr 1fr; gap: 10px; margin: 2px 0 10px; }
+.mhero div { display: grid; }
+.mhero b { font-size: clamp(28px, 2.6vw, 34px); font-weight: 700; letter-spacing: -.02em; line-height: 1.05; font-variant-numeric: tabular-nums; }
+.mhero div:last-child b { color: var(--muted); font-size: clamp(22px, 2vw, 28px); }
+.mhero span { font-size: 12px; line-height: 16px; color: var(--muted); }
+.mlegend { margin: 0 0 6px; }
+.covrow { padding: 7px 0; border-top: 1px solid var(--line); }
+.covtop { display: flex; justify-content: space-between; gap: 10px; }
+.covtop > span:first-child { min-width: 0; }
+.covv { white-space: nowrap; font-variant-numeric: tabular-nums; }
+.covbar { position: relative; height: 8px; border-radius: 99px; background: var(--soft); overflow: hidden; margin-top: 6px; }
+.covbar span { position: absolute; inset: 0 auto 0 0; width: 0; border-radius: 99px; transition: width 600ms var(--ease); }
+.covbar .f10 { background: color-mix(in srgb, var(--accent) 28%, transparent); }
+.covbar .f5 { background: var(--accent); }
+.lorenz { display: block; width: 100%; max-width: 360px; height: auto; margin: 4px auto 0; overflow: visible; }
+.lorenz .frame { fill: none; stroke: var(--line); }
+.lorenz .diag { stroke: var(--muted); stroke-dasharray: 4 4; stroke-width: 1; opacity: .7; }
+.lorenz .gap { fill: color-mix(in srgb, var(--warn) 16%, transparent); }
+.lorenz .curve { fill: none; stroke: var(--accent); stroke-width: 2.5; stroke-linejoin: round; }
+.lorenz .axis { fill: var(--muted); font-size: 10.5px; }
+.lorenz-cap { display: flex; justify-content: space-between; gap: 8px; flex-wrap: wrap; margin-bottom: 8px; }
+.mlist { margin-top: 6px; }
+.mlist li { padding: 8px 10px; }
+.mlist .sc { white-space: nowrap; }
+.facts3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.mbars { margin: 6px 0 10px; }
+.mbars-h { display: flex; justify-content: space-between; color: var(--muted); }
+.mbars-h b { color: var(--fg); font-variant-numeric: tabular-nums; }
+.mbars svg { display: block; width: 100%; height: 56px; margin-top: 6px; }
+.mbars .bar { fill: var(--accent); }
+.mbars .bar.hid { fill: none; stroke: var(--muted); stroke-dasharray: 3 3; opacity: .7; }
+.mbars-x { display: flex; justify-content: space-between; font-size: 12px; line-height: 16px; color: var(--muted); margin-top: 4px; }
+.mlist li { grid-template-columns: minmax(0, 1fr) auto; }
+@media (max-width: 640px) { .mapcard .card-head { flex-wrap: wrap; } }
+.sheet .fine-list { padding-left: 18px; margin: 6px 0 0; }
+
+@media (max-width: 1100px) {
+  .mgrid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 640px) {
+  .mgrid { grid-template-columns: minmax(0, 1fr); gap: 12px; }
+  .simpanel { padding: 14px; }
+  .sim-hero .v { line-height: 1.1; }
+  .sim-hero .v { font-size: 34px; }
+  .facts3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .facts3 .fact { padding: 8px; }
+  .facts3 .fact b { font-size: 16px; }
+  .head-actions { width: 100%; justify-content: flex-start; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .sim-pin.drop > span { animation: none; }
+  .covbar span { transition: none; }
+}

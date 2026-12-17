@@ -1,0 +1,41 @@
+/* The security keys (CONSOLE-BLINDÉE 2026-12-15): the key step after the code, the prompt over the console (step-up),
+   the « Clés de sécurité » card (cles.js) and the banner for admins without their two keys. The console's tokens only;
+   the gold disc's pulse (WnMotion's standard curve) stops under prefers-reduced-motion (console.css). */
+
+/* The key step: the code screen's tile (the key on the accent's tint), then a security key drawn as one. */
+.auth:has(.keyart) .auth-mark { border-radius: var(--r-lg); background: color-mix(in srgb, var(--accent) 12%, transparent); color: var(--accent); }
+.auth:has(.keyart) .auth-mark::before { content: ""; width: 28px; height: 28px; background: currentColor; -webkit-mask: var(--m-key) center / contain no-repeat; mask: var(--m-key) center / contain no-repeat; }
+.keyart { position: relative; width: 132px; height: 52px; margin: 28px 0 4px 26px; border-radius: 10px 14px 14px 10px;
+          background: #18181b; border: 1px solid #3f3f46; }
+.keyart::before { content: ""; position: absolute; left: -27px; top: 12px; width: 26px; height: 26px; border-radius: 4px 0 0 4px; background: #a1a1aa; }
+.keyart::after { content: ""; position: absolute; right: 10px; top: 18px; width: 14px; height: 14px; border-radius: 50%; background: var(--card); }
+.keyart span { position: absolute; left: 44px; top: 11px; width: 28px; height: 28px; border-radius: 50%; background: #d4a72c; box-shadow: inset 0 0 0 3px #b98a10; }
+.touching .keyart span { animation: key-blink 1.2s var(--ease) infinite; }
+@keyframes key-blink {
+  0%, 100% { box-shadow: inset 0 0 0 3px #b98a10, 0 0 0 0 rgba(212, 167, 44, .6); }
+  50% { box-shadow: inset 0 0 0 3px #b98a10, 0 0 0 12px rgba(212, 167, 44, 0); background: #f0c44c; }
+}
+
+/* The prompt over the console: a dialog on a dimmed page, the card risen as the sign-in's. */
+.keyprompt { position: fixed; inset: 0; z-index: 1000; display: grid; place-items: center; padding: 16px; background: rgba(9, 9, 11, .55);
+             animation: fade var(--medium) var(--ease) both; }
+.keyprompt-card { width: 100%; max-width: 420px; padding: 24px; border-radius: var(--r-xl); box-shadow: var(--shadow-up); animation: rise var(--slow) var(--ease-in) both; }
+.keyprompt-card .keyart { margin-top: 4px; }
+.keyprompt-card h2 { margin-top: 20px; font-size: 20px; line-height: 26px; }
+.keyprompt-card p.muted { margin-top: 8px; font-size: 14px; line-height: 20px; }
+.keyprompt-card .row { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 20px; }
+.keyprompt-card .row .primary { width: auto; flex: 1 1 auto; margin-top: 0; min-height: 48px; }
+.keyprompt-card .row .ghost { min-height: 48px; }
+
+/* The card. */
+#cles .sec-level { margin-top: 12px; }
+#cles .key-list { margin-top: 12px; }
+#cles .key-row b { overflow-wrap: anywhere; }
+#cles .key-row .rc-acts { margin-top: 8px; }
+#cles .primary { width: auto; min-height: 44px; margin-top: 0; padding: 10px 18px; }
+#cles .key-lost { margin-top: 16px; max-width: 72ch; }
+.ghost.danger { background: var(--bad-fill); border-color: var(--bad-fill); color: #fff; }
+.ghost.danger:hover { background: color-mix(in srgb, var(--bad-fill) 86%, #000); }
+
+/* Admins without their two keys: a line over the figures, on the warning's tint. */
+.invite.keys-warn { background: color-mix(in srgb, var(--warn) 8%, var(--card)); border-color: color-mix(in srgb, var(--warn) 30%, var(--line)); }
